@@ -45,3 +45,7 @@ mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 50
 ```
 
 Откройте [MLflow](http://127.0.0.1:5000) и выберите эксперимент `Inside Airbnb`. Основная метрика — `test_mae`.
+
+## Тесты
+
+Из корня проекта выполните `python -m pytest -v`. Тесты используют искусственные данные и не требуют доступа к S3, Docker или сохранённой модели.
