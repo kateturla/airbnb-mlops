@@ -9,3 +9,5 @@
 В окружении Python 3.11 установите зависимости командой `python -m pip install -r requirements.txt`. Укажите `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` в локальном файле `.env` в корне проекта.
 
 Запустите `python -m jupyterlab 01_training.ipynb` и выполните все ячейки по порядку. Ноутбук читает `s3://mlops26-course-bucket/prepared/listings.csv` напрямую из Yandex Object Storage.
+
+Для обучения и проверки единого Pipeline выполните все ячейки `02_pipeline.ipynb`. Обученная модель вместе с предобработкой сохранится локально в `model.pkl`.
