@@ -35,3 +35,13 @@ Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType '
 ```
 
 Поле `price` содержит прогноз стоимости аренды. Для запуска только обучения используйте `docker compose run --build --rm train`.
+
+## MLflow
+
+Выполните `03_mlflow.ipynb` в том же окружении. В корне проекта запустите интерфейс для сравнения моделей.
+
+```powershell
+mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+```
+
+Откройте [MLflow](http://127.0.0.1:5000) и выберите эксперимент `Inside Airbnb`. Основная метрика — `test_mae`.
