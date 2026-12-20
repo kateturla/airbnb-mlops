@@ -1,3 +1,5 @@
 *
 !train.py
 !Dockerfile.train
+!app.py
+!Dockerfile.api
