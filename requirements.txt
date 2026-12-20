@@ -9,3 +9,4 @@ mlflow==3.18.2
 fastapi==0.115.12
 httpx==0.28.1
 pytest==9.2.0
+streamlit==1.68.0
