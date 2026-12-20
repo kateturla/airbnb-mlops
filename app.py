@@ -1,4 +1,5 @@
 import pickle
+from contextlib import asynccontextmanager
 
 import pandas as pd
 from fastapi import FastAPI
@@ -18,13 +19,21 @@ class Listing(BaseModel):
     room_type: str
 
 
-with open("/models/model.pkl", "rb") as file:
-    model = pickle.load(file)
+def load_model():
+    with open("/models/model.pkl", "rb") as file:
+        return pickle.load(file)
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.model = load_model()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
 
 
 @app.post("/predict")
 def predict(listing: Listing):
     features = pd.DataFrame([listing.model_dump()])
-    return {"price": float(model.predict(features)[0])}
+    return {"price": float(app.state.model.predict(features)[0])}
