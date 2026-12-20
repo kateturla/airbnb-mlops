@@ -12,13 +12,26 @@
 
 Для обучения и проверки единого Pipeline выполните все ячейки `02_pipeline.ipynb`. Обученная модель вместе с предобработкой сохранится локально в `model.pkl`.
 
-## Обучение в Docker
+## Структура проекта
 
-Запустите Docker Desktop и выполните из корня проекта с настроенным `.env` следующие команды.
+- `01_read_data.ipynb`, `01_training.ipynb`, `02_pipeline.ipynb` — чтение данных, сравнение моделей и проверка Pipeline.
+- `train.py` и `Dockerfile.train` — обучение случайного леса.
+- `app.py` и `Dockerfile.api` — прогноз через FastAPI.
+- `compose.yaml` — запуск сервисов и общий том модели.
+
+## Запуск в Docker
+
+Запустите Docker Desktop. Из корня проекта с настроенным `.env` выполните команду
 
 ```powershell
-docker compose build train
-docker compose run --rm train
+docker compose up --build
 ```
 
-После завершения контейнера модель останется в именованном томе `models` по пути `/models/model.pkl`.
+Сервис `train` сохраняет Pipeline в томе `models` по пути `/models/model.pkl`. После успешного обучения запускается `api`. Откройте [Swagger UI](http://localhost:8000/docs) или отправьте запрос из второго окна PowerShell.
+
+```powershell
+$body = '{"latitude":51.5111,"longitude":-0.19825,"accommodates":2,"bathrooms":1,"bedrooms":1,"beds":1,"minimum_nights":4,"neighbourhood_cleansed":"Kensington and Chelsea","property_type":"Entire rental unit","room_type":"Entire home/apt"}'
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/predict -ContentType 'application/json' -Body $body
+```
+
+Поле `price` содержит прогноз стоимости аренды. Для запуска только обучения используйте `docker compose run --build --rm train`.
